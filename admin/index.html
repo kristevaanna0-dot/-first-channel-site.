@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель — Новости</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101114;color:#fff;font-family:Arial,sans-serif;padding:20px}
+main{max-width:700px;margin:auto}
+h1{color:#fff}
+p{color:#aaa}
+input,textarea{width:100%;padding:14px;margin:8px 0 16px;background:#202127;border:1px solid #444;color:white;border-radius:8px;font-size:16px}
+textarea{min-height:150px}
+button{padding:13px 18px;border:0;border-radius:8px;background:#1769e0;color:white;font-weight:bold;margin:5px 5px 5px 0}
+#result{white-space:pre-wrap;background:#202127;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Панель управления</h1>
+<p>Подготовка и сохранение новостей сайта</p>
+
+<h3>Новая новость</h3>
+<input id="title" placeholder="Заголовок новости">
+<input id="image" placeholder="Ссылка на фотографию (необязательно)">
+<textarea id="body" placeholder="Текст новости"></textarea>
+
+<button onclick="saveDraft()">Сохранить черновик</button>
+<button onclick="prepare()">Подготовить публикацию</button>
+
+<h3>Черновики</h3>
+<div id="drafts"></div>
+
+<h3>Данные для публикации</h3>
+<div id="result">Здесь появится подготовленная новость.</div>
+<button onclick="copyNews()">Скопировать данные</button>
+<a href="https://github.com/kristevaanna0-dot/-first-channel-site./new/main/news.json" style="color:#70aaff">Открыть создание файла новостей в GitHub</a>
+</main>
+
+<script>
+let newsData=[];
+function getDrafts(){
+ try{return JSON.parse(localStorage.getItem("newsDrafts")||"[]")}
+ catch(e){return []}
+}
+function showDrafts(){
+ const drafts=getDrafts();
+ document.getElementById("drafts").innerHTML="";
+ drafts.forEach((d,i)=>{
+  const b=document.createElement("button");
+  b.textContent="Открыть: "+d.title;
+  b.onclick=()=>{
+   document.getElementById("title").value=d.title;
+   document.getElementById("image").value=d.image;
+   document.getElementById("body").value=d.body;
+  };
+  document.getElementById("drafts").appendChild(b);
+ });
+}
+function readForm(){
+ return {
+  title:document.getElementById("title").value.trim(),
+  image:document.getElementById("image").value.trim(),
+  body:document.getElementById("body").value.trim(),
+  date:new Date().toISOString()
+ };
+}
+function saveDraft(){
+ const d=readForm();
+ if(!d.title||!d.body){alert("Заполни заголовок и текст");return}
+ const drafts=getDrafts();
+ drafts.push(d);
+ localStorage.setItem("newsDrafts",JSON.stringify(drafts));
+ showDrafts();
+ alert("Черновик сохранён на этом устройстве");
+}
+function prepare(){
+ const d=readForm();
+ if(!d.title||!d.body){alert("Заполни заголовок и текст");return}
+ newsData=getDrafts();
+ newsData.unshift(d);
+ document.getElementById("result").textContent=JSON.stringify(newsData,null,2);
+}
+function copyNews(){
+ const value=document.getElementById("result").textContent;
+ if(value.startsWith("Здесь")){alert("Сначала подготовь публикацию");return}
+ navigator.clipboard.writeText(value).then(()=>alert("Скопировано!"));
+}
+showDrafts();
+</script>
+</body>
+</html>
