@@ -4,69 +4,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Первый канал</title>
+<title>Первый канал — сайт</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#22222e;color:white;font-family:Arial,sans-serif}
-header{height:80px;background:#353542;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-header button{background:none;border:0;color:white;font-size:25px}
-.logo{font-size:58px;font-weight:900;font-style:italic;color:white;text-decoration:none}
-.login{color:white;text-decoration:none;font-weight:bold}
-main{padding:0 20px 40px;max-width:1100px;margin:auto}
-.banner{margin:0 -20px 45px;height:300px;background:linear-gradient(110deg,#17291d,#75603a,#18291d);display:flex;align-items:center;justify-content:flex-end;padding:20px;text-align:center}
-.banner div{max-width:60%;color:#f8d99a}
-.banner h1{font-family:Georgia;font-size:clamp(30px,7vw,65px);margin:0}
-.banner p{font-size:18px;font-weight:bold}
-.banner a{display:inline-block;background:#f8d99a;color:#222;padding:12px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
-.heading{display:flex;justify-content:space-between;align-items:center}
-.heading h2{font-size:28px}
-.heading a{color:#299bf3;text-decoration:none;font-weight:bold}
-.tabs{display:flex;background:#393946;border-radius:40px;padding:5px;margin:20px 0 35px}
-.tabs button{flex:1;padding:18px 5px;border:0;border-radius:40px;background:none;color:white;font-weight:bold}
-.tabs button:first-child{background:#2196f3}
-.video{aspect-ratio:16/9;background:linear-gradient(110deg,#37152d,#20182b,#9aa5b3);border-radius:18px;position:relative;display:flex;align-items:center;padding:5%;text-decoration:none;color:white;overflow:hidden}
-.video strong{background:#5b287d;padding:25px;font-size:clamp(20px,5vw,40px)}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#168ff0;border-radius:50%;width:75px;height:75px;display:grid;place-items:center;font-size:28px}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.links a{background:#353542;color:white;text-decoration:none;padding:14px;border-radius:10px}
-footer{text-align:center;color:#aaa;padding:30px;font-size:12px}
-@media(min-width:700px){.banner{height:430px}}
+body{margin:0;background:#25252e;color:white;font-family:Arial,sans-serif}
+header{height:76px;background:#353540;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:10}
+button{cursor:pointer}
+.headbtn{background:none;border:0;color:white;font-size:17px}
+.menuBtn{font-size:28px}
+.brand img{width:58px;height:58px;object-fit:contain}
+.wrap{max-width:1100px;margin:auto;padding:0 18px 40px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:15px 0}
+nav button,.tab{background:#3b3b48;color:white;border:0;border-radius:25px;padding:13px 18px}
+nav button:hover,.tab.active{background:#168fe8}
+.banner{margin:0 -18px 35px;min-height:280px;padding:25px;display:flex;align-items:center;justify-content:flex-end;text-align:center;background:linear-gradient(110deg,#17291d,#75603a,#18291d)}
+.banner div{max-width:65%;color:#f8d99a}
+.banner h1{font: bold clamp(30px,7vw,62px) Georgia;margin:0}
+.banner p{font-weight:bold;line-height:1.6}
+.action{display:inline-block;border:0;border-radius:25px;background:#f5d58e;color:#222;padding:12px 22px;text-decoration:none;font-weight:bold}
+h2{font-size:27px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 25px}
+.player{aspect-ratio:16/9;background:linear-gradient(120deg,#31162d,#25253a,#68798c);border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px}
+.play{border:0;border-radius:50%;width:72px;height:72px;background:#168fe8;color:white;font-size:27px}
+.card{background:#353540;padding:18px;border-radius:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.muted{color:#b7b7c1;line-height:1.5}
+.hidden{display:none!important}
+input{width:100%;padding:13px;border-radius:8px;border:1px solid #666;background:#22222e;color:white;margin:8px 0}
+footer{text-align:center;color:#aaa;padding:28px;font-size:12px}
+@media(min-width:700px){.banner{min-height:420px}}
 </style>
 </head>
 <body>
+
 <header>
-<button onclick="location.href='https://www.1tv.ru/'">☰</button>
-<a class="logo" href="https://www.1tv.ru/">1</a>
-<a class="login" href="https://www.1tv.ru/">🎁 ВОЙТИ</a>
-</header>
-<main>
-<section class="banner">
-<div>
-<h1>ЩЕЛКУНЧИК</h1>
-<p>И КРЫСИНЫЙ КОРОЛЬ<br><br>В КИНО С 3 ДЕКАБРЯ</p>
-<a href="https://www.1tv.ru/">ПОДРОБНЕЕ</a>
-</div>
-</section>
-<section>
-<div class="heading">
-<h2>ЭФИР</h2>
-<a href="https://www.1tv.ru/tvguide">ВСЯ ТЕЛЕПРОГРАММА</a>
-</div>
-<div class="tabs">
-<button>ЭФИР</button>
-<button onclick="location.href='https://www.1tv.ru/live'">ТРАНСЛЯЦИИ　❶　⌄</button>
-</div>
-<a class="video" href="https://www.1tv.ru/live">
-<strong>«Модный приговор»</strong>
-<span class="play">▶</span>
+<button class="headbtn menuBtn" onclick="toggleMenu()">☰</button>
+
+<a class="brand" href="#" onclick="showPage('home');return false">
+<img src="YQkNfh9qbBxa6GKLoNl0j3iaDj8FUz3HptT_kdjMUS1Tq_H4mNIMJczGGWME517KufBoMWE-vNZ5sjA6jOo0OTQZXm-PLXkLCG93iaAYNAgvysp4E9IqgTZD6AEPWoatE-WrJYVM1btV2NB_WWBI3yzkenZjuGcNQ.png" alt="Логотип">
 </a>
-<div class="links">
-<a href="https://www.1tv.ru/live">▶ Смотреть официальный эфир</a>
-<a href="https://www.1tv.ru/news">Новости</a>
-<a href="https://www.1tv.ru/shows">Передачи</a>
+
+<button class="headbtn" onclick="showPage('login')">ВОЙТИ</button>
+</header>
+
+<div class="wrap">
+
+<nav id="menu" class="hidden">
+<button onclick="showPage('home')">Главная</button>
+<button onclick="showPage('live')">Эфир</button>
+<button onclick="showPage('news')">Новости</button>
+<button onclick="showPage('shows')">Передачи</button>
+<button onclick="showPage('guide')">Телепрограмма</button>
+</nav>
+
+<section id="home">
+<div class="banner">
+<div>
+<h1>ТЕЛЕВИДЕНИЕ<br>ОНЛАЙН</h1>
+<p>Новости, программы и эфир</p>
+<button class="action" onclick="showPage('live')">СМОТРЕТЬ ЭФИР</button>
+</div>
+</div>
+
+<h2>ЭФИР</h2>
+<div class="tabs">
+<button class="tab active" onclick="showPage('live')">СЕЙЧАС В ЭФИРЕ</button>
+<button class="tab" onclick="showPage('guide')">ТЕЛЕПРОГРАММА</button>
+</div>
+
+<div class="player">
+<div>
+<h2>Смотрите эфир</h2>
+<button class="play" onclick="showPage('live')">▶</button>
+<p class="muted">Откройте раздел «Эфир»</p>
+</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Новости</h3>
+<button class="action" onclick="showPage('news')">Открыть</button>
+</div>
+<div class="card">
+<h3>Передачи</h3>
+<button class="action" onclick="showPage('shows')">Открыть</button>
+</div>
 </div>
 </section>
-</main>
-<footer>Неофициальный демонстрационный проект. Официальный эфир — на 1tv.ru.</footer>
+
+<section id="live" class="hidden">
+<h2>ЭФИР</h2>
+<div class="player">
+<div>
+<h2>Прямой эфир</h2>
+<p class="muted">Демонстрационный видеоплеер.</p>
+<a class="action" href="https://www.1tv.ru/live" target="_blank">Официальная трансляция</a>
+</div>
+</div>
+</section>
+
+<section id="news" class="hidden">
+<h2>НОВОСТИ</h2>
+<div class="card">
+<h3>Новости дня</h3>
+<p class="muted">Здесь будет лента новостей.</p>
+</div>
+<div class="card">
+<h3>Главные события</h3>
+<p class="muted">Раздел для публикаций и новостей.</p>
+</div>
+</section>
+
+<section id="shows" class="hidden">
+<h2>ПЕРЕДАЧИ</h2>
+<div class="grid">
+<div class="card"><h3>Модный приговор</h3></div>
+<div class="card"><h3>Пусть говорят</h3></div>
+<div class="card"><h3>Поле чудес</h3></div>
+</div>
+</section>
+
+<section id="guide" class="hidden">
+<h2>ТЕЛЕПРОГРАММА</h2>
+<div class="card">
+<p>Расписание передач</p>
+<p class="muted">Демонстрационный раздел.</p>
+</div>
+</section>
+
+<section id="login" class="hidden">
+<h2>ВХОД</h2>
+<div class="card">
+<p class="muted">Демонстрационная форма. Не вводите настоящие пароли.</p>
+<input placeholder="Электронная почта">
+<input placeholder="Пароль" type="password">
+<button class="action" onclick="alert('Демонстрационная форма')">Продолжить</button>
+</div>
+</section>
+
+</div>
+
+<footer>
+Неофициальный демонстрационный проект. Не связан с Первым каналом.
+Настоящий эфир доступен на 1tv.ru.
+</footer>
+
+<script>
+function showPage(name){
+document.querySelectorAll('.wrap section').forEach(function(s){
+s.classList.add('hidden');
+});
+document.getElementById(name).classList.remove('hidden');
+document.getElementById('menu').classList.add('hidden');
+window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+document.getElementById('menu').classList.toggle('hidden');
+}
+</script>
+
 </body>
 </html>
