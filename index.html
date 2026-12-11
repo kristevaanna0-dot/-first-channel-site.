@@ -21,12 +21,11 @@ main{max-width:1200px;margin:auto;padding:28px 22px 60px}.ticker{display:flex;al
 .section{margin:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.section-head h2{font-size:25px;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.subtle-link{color:#8dbdff;font-size:13px;white-space:nowrap}
 .news-status{font-size:12px;color:var(--muted);margin:0 0 13px}.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.news-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}.news-card:hover{transform:translateY(-3px);border-color:#45658c}.news-img{width:100%;height:175px;object-fit:cover;background:#20242c;display:block}.news-placeholder{height:175px;background:linear-gradient(135deg,#1b2b40,#15171c);display:grid;place-items:center;color:#5c7595;font-size:44px;font-weight:900}.news-body{padding:16px;display:flex;flex-direction:column;flex:1}.news-date{font-size:11px;color:#8c96a6;margin-bottom:9px}.news-body h3{font-size:17px;line-height:1.35;margin:0 0 10px}.news-body p{font-size:13px;line-height:1.5;color:#b2b7c1;margin:0 0 16px}.news-body a{color:#8dbdff;font-size:13px;font-weight:700;margin-top:auto}.empty{grid-column:1/-1;background:var(--panel);border:1px dashed #3b414d;border-radius:10px;padding:25px;color:var(--muted);line-height:1.6}.reload{border:1px solid var(--line);background:var(--panel2);color:white;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12px}
 .program-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.program{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.program .num{font-size:11px;color:#8dbdff;letter-spacing:1px}.program h3{font-size:18px;margin:12px 0}.program a{font-size:13px;color:#8dbdff;font-weight:700}
-.live-panel{background:linear-gradient(110deg,#14243a,#15171c);border:1px solid #2a3d57;border-radius:13px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.live-panel h3{font-size:23px;margin:0 0 8px}.live-panel p{color:#bdc5d1;font-size:13px;margin:0;line-height:1.5}.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4545;margin-right:7px;box-shadow:0 0 0 4px #ef454522}
 .schedule{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.schedule h3{margin:0 0 7px;font-size:20px}.schedule p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;color:var(--muted);font-size:12px;line-height:1.7}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#e4e7ec}
 .search-panel{display:none;padding:12px 22px 16px;max-width:1200px;margin:auto}.search-panel.open{display:block}.search-panel input{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:white;outline:none}
 @media(max-width:850px){.head{flex-wrap:wrap;min-height:72px}.brand{flex:1}.menu-btn{display:block}nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;padding:5px 0 10px}nav.open{display:flex}nav a{padding:13px}.hero{grid-template-columns:1fr}.hero-main{min-height:290px}.hero-side{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:repeat(2,1fr)}.program-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){main{padding:18px 14px 45px}.head{padding:10px 14px}.brand img{width:48px;height:48px}.brand{min-width:0}.brandtext{font-size:15px}.hero-main{padding:22px;min-height:280px}.hero-side{grid-template-columns:1fr}.sidecard{min-height:130px}.news-grid{grid-template-columns:1fr}.news-img,.news-placeholder{height:195px}.program-grid{grid-template-columns:1fr 1fr;gap:9px}.program{padding:14px;min-height:135px}.program h3{font-size:15px}.live-panel,.schedule{align-items:flex-start;flex-direction:column}.section-head h2{font-size:22px}}
+@media(max-width:560px){main{padding:18px 14px 45px}.head{padding:10px 14px}.brand img{width:48px;height:48px}.brand{min-width:0}.brandtext{font-size:15px}.hero-main{padding:22px;min-height:280px}.hero-side{grid-template-columns:1fr}.sidecard{min-height:130px}.news-grid{grid-template-columns:1fr}.news-img,.news-placeholder{height:195px}.program-grid{grid-template-columns:1fr 1fr;gap:9px}.program{padding:14px;min-height:135px}.program h3{font-size:15px}.schedule{align-items:flex-start;flex-direction:column}.section-head h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -35,12 +34,11 @@ footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;col
   <div class="head">
     <a class="brand" href="#home" aria-label="На главную">
       <img src="11567.png" alt="Логотип">
-      <span class="brandtext">ПЕРВЫЙ КАНАЛ<small>ИНФОРМАЦИЯ • ЭФИР • ПРОГРАММЫ</small></span>
+      <span class="brandtext">ПЕРВЫЙ КАНАЛ<small>ИНФОРМАЦИЯ • НОВОСТИ • ПРОГРАММЫ</small></span>
     </a>
     <nav id="mainNav">
       <a href="#home" class="active">Главная</a>
       <a href="#news">Новости</a>
-      <a href="#live">Эфир</a>
       <a href="#programs">Передачи</a>
       <a href="#schedule">Телепрограмма</a>
     </nav>
@@ -53,7 +51,7 @@ footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;col
 </header>
 
 <main id="home">
-  <div class="ticker"><b>ИНФО</b><span>Новости, эфир и программы Первого канала — переходите к официальным материалам источника.</span></div>
+  <div class="ticker"><b>ИНФО</b><span>Новости и программы Первого канала — переходите к официальным материалам источника.</span></div>
   <section class="hero">
     <div class="hero-main">
       <div class="hero-copy">
@@ -64,7 +62,7 @@ footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;col
       </div>
     </div>
     <div class="hero-side">
-      <div class="sidecard"><div><div class="eyebrow">Прямой эфир</div><h3>Первый канал онлайн</h3><p>Откройте официальную страницу прямого вещания.</p></div><a href="https://www.1tv.ru/live" target="_blank" rel="noopener">Открыть эфир ↗</a></div>
+      <div class="sidecard"><div><div class="eyebrow">Официальный сайт</div><h3>Первый канал</h3><p>Новости, проекты и материалы телеканала на официальном сайте.</p></div><a href="https://www.1tv.ru/" target="_blank" rel="noopener">Открыть 1tv.ru ↗</a></div>
       <div class="sidecard"><div><div class="eyebrow">Сегодня и сейчас</div><h3>Свежие новости</h3><p>Лента автоматически проверяет новые публикации каждые 15 минут.</p></div><a href="#news">Перейти к новостям ↓</a></div>
     </div>
   </section>
@@ -73,11 +71,6 @@ footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;col
     <div class="section-head"><div><h2>Новости</h2><p>Публикации из RSS-ленты Первого канала</p></div><button class="reload" id="refreshNews">↻ Обновить</button></div>
     <div class="news-status" id="newsStatus" aria-live="polite">Загружаем свежие публикации…</div>
     <div class="news-grid" id="newsGrid"><div class="empty">Загружаем новости. Это может занять несколько секунд…</div></div>
-  </section>
-
-  <section class="section" id="live">
-    <div class="section-head"><div><h2>Прямой эфир</h2><p>Официальное вещание Первого канала</p></div></div>
-    <div class="live-panel"><div><h3><span class="live-dot"></span>Смотрите Первый канал</h3><p>Трансляция открывается на официальном сайте правообладателя.</p></div><a class="primary" href="https://www.1tv.ru/live" target="_blank" rel="noopener">Открыть прямой эфир ↗</a></div>
   </section>
 
   <section class="section" id="programs">
