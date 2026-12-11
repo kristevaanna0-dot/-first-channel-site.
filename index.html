@@ -1,193 +1,66 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101114">
-<title>Первый канал — новости, эфир и программы</title>
+<title>Новости и программы — информационный сайт</title>
 <link rel="icon" href="11567.png">
 <style>
-:root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--line:#2a2d35;--text:#f5f6f8;--muted:#a7abb5;--blue:#1674e8;--blue2:#0d58bb;--gold:#e8bd63}
+:root{--bg:#0c0d10;--panel:#15171c;--panel2:#1c1f26;--line:#2a2d35;--text:#f5f6f8;--muted:#a7abb5;--blue:#1674e8;--blue2:#0d58bb}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
-.topline{height:4px;background:linear-gradient(90deg,#0d58bb,#2687ff,#0d58bb)}
-header{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.head{max-width:1200px;margin:auto;min-height:82px;padding:12px 22px;display:flex;align-items:center;gap:22px}
-.brand{display:flex;align-items:center;gap:13px;min-width:210px}.brand img{width:58px;height:58px;object-fit:contain;display:block}.brandtext{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:.3px}.brandtext small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.6px;margin-top:5px}
-nav{display:flex;align-items:center;gap:5px;flex:1;flex-wrap:wrap}nav a,.navbtn{padding:12px 13px;border-radius:7px;color:#d9dce3;font-size:14px;transition:.2s}nav a:hover,nav a.active{background:#20242c;color:white}
-.head-actions{display:flex;gap:8px;align-items:center}.searchbtn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:8px;padding:10px 12px;cursor:pointer}.menu-btn{display:none}
+.topline{height:4px;background:linear-gradient(90deg,#0d58bb,#2687ff,#0d58bb)}header{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{max-width:1200px;margin:auto;min-height:82px;padding:12px 22px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:13px;min-width:210px}.brand img{width:58px;height:58px;object-fit:contain;display:block}.brandtext{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:.3px}.brandtext small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:1.6px;margin-top:5px}
+nav{display:flex;align-items:center;gap:5px;flex:1;flex-wrap:wrap}nav a{padding:12px 13px;border-radius:7px;color:#d9dce3;font-size:14px}nav a:hover,nav a.active{background:#20242c;color:white}.head-actions{display:flex;gap:8px;align-items:center}.searchbtn,.menu-btn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:8px;padding:10px 12px;cursor:pointer}.menu-btn{display:none}
 main{max-width:1200px;margin:auto;padding:28px 22px 60px}.ticker{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#171b22;border:1px solid var(--line);border-radius:9px;margin-bottom:25px;font-size:13px}.ticker b{background:#c92c35;padding:6px 9px;border-radius:4px;font-size:11px;letter-spacing:.5px}.ticker span{color:#d8dbe2}
 .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-bottom:36px}.hero-main{min-height:330px;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#15243a,#10141d 65%,#182b48);border:1px solid #26364d;display:flex;align-items:end;padding:30px;position:relative}.hero-main:before{content:"1";position:absolute;right:28px;top:-70px;font-size:390px;line-height:1;font-weight:900;color:rgba(255,255,255,.035);pointer-events:none}.hero-copy{position:relative;z-index:1;max-width:680px}.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#8dbdff;font-weight:700}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.06;margin:13px 0}.hero p{color:#c3cbd7;line-height:1.6;max-width:570px;margin:0 0 22px}.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:white;padding:12px 18px;border-radius:7px;font-weight:700;font-size:14px}.primary:hover{background:var(--blue2)}
 .hero-side{display:grid;gap:18px}.sidecard{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:155px}.sidecard h3{font-size:21px;margin:8px 0}.sidecard p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 15px}.sidecard a{color:#8dbdff;font-size:13px;font-weight:700}
 .section{margin:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.section-head h2{font-size:25px;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.subtle-link{color:#8dbdff;font-size:13px;white-space:nowrap}
 .news-status{font-size:12px;color:var(--muted);margin:0 0 13px}.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.news-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,border-color .2s}.news-card:hover{transform:translateY(-3px);border-color:#45658c}.news-img{width:100%;height:175px;object-fit:cover;background:#20242c;display:block}.news-placeholder{height:175px;background:linear-gradient(135deg,#1b2b40,#15171c);display:grid;place-items:center;color:#5c7595;font-size:44px;font-weight:900}.news-body{padding:16px;display:flex;flex-direction:column;flex:1}.news-date{font-size:11px;color:#8c96a6;margin-bottom:9px}.news-body h3{font-size:17px;line-height:1.35;margin:0 0 10px}.news-body p{font-size:13px;line-height:1.5;color:#b2b7c1;margin:0 0 16px}.news-body a{color:#8dbdff;font-size:13px;font-weight:700;margin-top:auto}.empty{grid-column:1/-1;background:var(--panel);border:1px dashed #3b414d;border-radius:10px;padding:25px;color:var(--muted);line-height:1.6}.reload{border:1px solid var(--line);background:var(--panel2);color:white;padding:9px 12px;border-radius:7px;cursor:pointer;font-size:12px}
-.program-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.program{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.program .num{font-size:11px;color:#8dbdff;letter-spacing:1px}.program h3{font-size:18px;margin:12px 0}.program a{font-size:13px;color:#8dbdff;font-weight:700}
-.schedule{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.schedule h3{margin:0 0 7px;font-size:20px}.schedule p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;color:var(--muted);font-size:12px;line-height:1.7}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#e4e7ec}
-.search-panel{display:none;padding:12px 22px 16px;max-width:1200px;margin:auto}.search-panel.open{display:block}.search-panel input{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:white;outline:none}
+.program-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.program{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}.program .num{font-size:11px;color:#8dbdff;letter-spacing:1px}.program h3{font-size:18px;margin:12px 0}.program a{font-size:13px;color:#8dbdff;font-weight:700}.schedule{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.schedule h3{margin:0 0 7px;font-size:20px}.schedule p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+footer{border-top:1px solid var(--line);background:#090a0d;padding:28px 22px;color:var(--muted);font-size:12px;line-height:1.7}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#e4e7ec}.search-panel{display:none;padding:12px 22px 16px;max-width:1200px;margin:auto}.search-panel.open{display:block}.search-panel input{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:white;outline:none}
 @media(max-width:850px){.head{flex-wrap:wrap;min-height:72px}.brand{flex:1}.menu-btn{display:block}nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;padding:5px 0 10px}nav.open{display:flex}nav a{padding:13px}.hero{grid-template-columns:1fr}.hero-main{min-height:290px}.hero-side{grid-template-columns:1fr 1fr}.news-grid{grid-template-columns:repeat(2,1fr)}.program-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){main{padding:18px 14px 45px}.head{padding:10px 14px}.brand img{width:48px;height:48px}.brand{min-width:0}.brandtext{font-size:15px}.hero-main{padding:22px;min-height:280px}.hero-side{grid-template-columns:1fr}.sidecard{min-height:130px}.news-grid{grid-template-columns:1fr}.news-img,.news-placeholder{height:195px}.program-grid{grid-template-columns:1fr 1fr;gap:9px}.program{padding:14px;min-height:135px}.program h3{font-size:15px}.schedule{align-items:flex-start;flex-direction:column}.section-head h2{font-size:22px}}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<header>
-  <div class="head">
-    <a class="brand" href="#home" aria-label="На главную">
-      <img src="11567.png" alt="Логотип">
-      <span class="brandtext">ПЕРВЫЙ КАНАЛ<small>ИНФОРМАЦИЯ • НОВОСТИ • ПРОГРАММЫ</small></span>
-    </a>
-    <nav id="mainNav">
-      <a href="#home" class="active">Главная</a>
-      <a href="#news">Новости</a>
-      <a href="#programs">Передачи</a>
-      <a href="#schedule">Телепрограмма</a>
-    </nav>
-    <div class="head-actions">
-      <button class="searchbtn" id="searchToggle" aria-label="Поиск">⌕</button>
-      <button class="menu-btn" id="menuToggle" aria-label="Открыть меню">☰</button>
-    </div>
-  </div>
-  <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Поиск по заголовкам новостей..."></div>
-</header>
-
+<div class="topline"></div><header><div class="head">
+<a class="brand" href="#home" aria-label="На главную"><img src="11567.png" alt="Логотип"><span class="brandtext">ПЕРВЫЙ КАНАЛ<small>ИНФОРМАЦИЯ • НОВОСТИ • ПРОГРАММЫ</small></span></a>
+<nav id="mainNav"><a href="#home" class="active">Главная</a><a href="#news">Новости</a><a href="#programs">Передачи</a><a href="#schedule">Телепрограмма</a></nav>
+<div class="head-actions"><button class="searchbtn" id="searchToggle" aria-label="Поиск">⌕</button><button class="menu-btn" id="menuToggle" aria-label="Открыть меню">☰</button></div></div>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Поиск по заголовкам новостей..."></div></header>
 <main id="home">
-  <div class="ticker"><b>ИНФО</b><span>Новости и программы Первого канала — переходите к официальным материалам источника.</span></div>
-  <section class="hero">
-    <div class="hero-main">
-      <div class="hero-copy">
-        <div class="eyebrow">Новости и события</div>
-        <h1>Главное — быть в курсе</h1>
-        <p>Актуальные публикации, телевизионные программы и прямой эфир в одном удобном месте.</p>
-        <a class="primary" href="#news">Смотреть новости</a>
-      </div>
-    </div>
-    <div class="hero-side">
-      <div class="sidecard"><div><div class="eyebrow">Официальный сайт</div><h3>Первый канал</h3><p>Новости, проекты и материалы телеканала на официальном сайте.</p></div><a href="https://www.1tv.ru/" target="_blank" rel="noopener">Открыть 1tv.ru ↗</a></div>
-      <div class="sidecard"><div><div class="eyebrow">Сегодня и сейчас</div><h3>Свежие новости</h3><p>Лента автоматически проверяет новые публикации каждые 15 минут.</p></div><a href="#news">Перейти к новостям ↓</a></div>
-    </div>
-  </section>
-
-  <section class="section" id="news">
-    <div class="section-head"><div><h2>Новости</h2><p>Публикации из RSS-ленты Первого канала</p></div><button class="reload" id="refreshNews">↻ Обновить</button></div>
-    <div class="news-status" id="newsStatus" aria-live="polite">Загружаем свежие публикации…</div>
-    <div class="news-grid" id="newsGrid"><div class="empty">Загружаем новости. Это может занять несколько секунд…</div></div>
-  </section>
-
-  <section class="section" id="programs">
-    <div class="section-head"><div><h2>Передачи</h2><p>Популярные разделы и программы</p></div><a class="subtle-link" href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Все передачи на 1tv.ru ↗</a></div>
-    <div class="program-grid">
-      <article class="program"><span class="num">01 / ИНФОРМАЦИЯ</span><h3>Новости</h3><a href="https://www.1tv.ru/news" target="_blank" rel="noopener">Материалы и выпуски ↗</a></article>
-      <article class="program"><span class="num">02 / ИНФОРМАЦИЯ</span><h3>Время</h3><a href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Страница программы ↗</a></article>
-      <article class="program"><span class="num">03 / ШОУ</span><h3>Развлекательные шоу</h3><a href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Смотреть программы ↗</a></article>
-      <article class="program"><span class="num">04 / ПРОЕКТЫ</span><h3>Документальные проекты</h3><a href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Открыть каталог ↗</a></article>
-    </div>
-  </section>
-
-  <section class="section" id="schedule">
-    <div class="section-head"><div><h2>Телепрограмма</h2><p>Актуальное расписание на официальном сайте</p></div></div>
-    <div class="schedule"><div><h3>Что сегодня в эфире?</h3><p>Откройте расписание Первого канала. Программа передач может отличаться в зависимости от региона.</p></div><a class="primary" href="https://www.1tv.ru/schedule" target="_blank" rel="noopener">Открыть телепрограмму ↗</a></div>
-  </section>
-</main>
-
-<footer><div class="foot"><div><strong>Информационный сайт</strong><br>Неофициальный проект. Не является сайтом или приложением Первого канала.</div><div>Материалы новостной ленты принадлежат их правообладателям и открываются по ссылкам на источник.<br>© Информационный проект</div></div></footer>
-
+<div class="ticker"><b>ИНФО</b><span>Свежие публикации, телевизионные программы и расписание.</span></div>
+<section class="hero"><div class="hero-main"><div class="hero-copy"><div class="eyebrow">Новости и события</div><h1>Главное — быть в курсе</h1><p>Актуальные публикации, телевизионные программы и материалы Первого канала в одном удобном месте.</p><a class="primary" href="#news">Смотреть новости</a></div></div>
+<div class="hero-side"><div class="sidecard"><div><div class="eyebrow">Официальный сайт</div><h3>Первый канал</h3><p>Новости, проекты и материалы телеканала на официальном сайте.</p></div><a href="https://www.1tv.ru/" target="_blank" rel="noopener">Открыть 1tv.ru ↗</a></div>
+<div class="sidecard"><div><div class="eyebrow">Сегодня и сейчас</div><h3>Свежие новости</h3><p>Лента автоматически обновляется каждые 15 минут.</p></div><a href="#news">Перейти к новостям ↓</a></div></div></section>
+<section class="section" id="news"><div class="section-head"><div><h2>Новости</h2><p>Публикации с официальной страницы Первого канала</p></div><button class="reload" id="refreshNews">↻ Обновить</button></div>
+<div class="news-status" id="newsStatus" aria-live="polite">Подключаем новостную ленту…</div><div class="news-grid" id="newsGrid"><div class="empty">Загружаем новости…</div></div></section>
+<section class="section" id="programs"><div class="section-head"><div><h2>Передачи</h2><p>Популярные разделы и программы</p></div><a class="subtle-link" href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Все передачи на 1tv.ru ↗</a></div>
+<div class="program-grid"><article class="program"><span class="num">01 / ИНФОРМАЦИЯ</span><h3>Новости</h3><a href="https://www.1tv.ru/news" target="_blank" rel="noopener">Материалы и выпуски ↗</a></article><article class="program"><span class="num">02 / ИНФОРМАЦИЯ</span><h3>Время</h3><a href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Страница программы ↗</a></article><article class="program"><span class="num">03 / ШОУ</span><h3>Развлекательные шоу</h3><a href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Смотреть программы ↗</a></article><article class="program"><span class="num">04 / ПРОЕКТЫ</span><h3>Документальные проекты</h3><a href="https://www.1tv.ru/shows" target="_blank" rel="noopener">Открыть каталог ↗</a></article></div></section>
+<section class="section" id="schedule"><div class="section-head"><div><h2>Телепрограмма</h2><p>Актуальное расписание на официальном сайте</p></div></div><div class="schedule"><div><h3>Что сегодня в программе?</h3><p>Откройте расписание Первого канала. Программа передач может отличаться в зависимости от региона.</p></div><a class="primary" href="https://www.1tv.ru/schedule" target="_blank" rel="noopener">Открыть телепрограмму ↗</a></div></section>
+</main><footer><div class="foot"><div><strong>Информационный сайт</strong><br>Неофициальный проект. Не является сайтом или приложением Первого канала.</div><div>Материалы принадлежат их правообладателям и открываются по ссылкам на источник.<br>© Информационный проект</div></div></footer>
 <script>
-const RSS_URL = "https://www.1tv.ru/rss/rss_all.xml";
-const newsGrid = document.getElementById("newsGrid");
-const newsStatus = document.getElementById("newsStatus");
-const refreshButton = document.getElementById("refreshNews");
-let allNews = [];
-
-function cleanText(value){
-  const doc = new DOMParser().parseFromString(String(value || ""), "text/html");
-  return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
-}
-function safeUrl(value){
-  try { const u = new URL(value, "https://www.1tv.ru"); return (u.protocol === "https:" || u.protocol === "http:") ? u.href : ""; }
-  catch(e){ return ""; }
-}
-function getImage(item){
-  const media = item.getElementsByTagName("media:content")[0] || item.getElementsByTagName("media:thumbnail")[0] || item.getElementsByTagName("enclosure")[0];
-  if(media && (media.getAttribute("url") || media.getAttribute("href"))) return safeUrl(media.getAttribute("url") || media.getAttribute("href"));
-  const encoded = item.getElementsByTagName("content:encoded")[0];
-  const html = encoded ? encoded.textContent : "";
-  const match = html.match(/<img[^>]+src=["']([^"']+)/i);
-  return match ? safeUrl(match[1]) : "";
-}
-function parseFeed(xmlText){
-  const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-  if(doc.querySelector("parsererror")) throw new Error("Не удалось прочитать RSS");
-  let items = Array.from(doc.getElementsByTagName("item"));
-  if(!items.length) items = Array.from(doc.getElementsByTagName("entry"));
-  return items.map(item => {
-    const get = name => {
-      const el = item.getElementsByTagName(name)[0];
-      return el ? (el.textContent || "").trim() : "";
-    };
-    const linkNode = item.getElementsByTagName("link")[0];
-    const link = (linkNode && (linkNode.textContent.trim() || linkNode.getAttribute("href"))) || "";
-    const description = cleanText(get("description") || get("summary") || get("content"));
-    return {title:cleanText(get("title")), description, link:safeUrl(link), date:get("pubDate") || get("published") || get("updated"), image:getImage(item)};
-  }).filter(x => x.title && x.link);
-}
-function formatDate(value){
-  if(!value) return "Первый канал";
-  const d = new Date(value);
-  if(Number.isNaN(d.getTime())) return "Первый канал";
-  return d.toLocaleString("ru-RU",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
-}
-function renderNews(filter=""){
-  const list = allNews.filter(n => (n.title+" "+n.description).toLowerCase().includes(filter.toLowerCase()));
-  if(!list.length){
-    newsGrid.innerHTML = '<div class="empty">По этому запросу публикаций не найдено.</div>';
-    return;
-  }
-  newsGrid.innerHTML = list.slice(0,18).map(n => {
-    const img = n.image ? `<img class="news-img" src="${n.image}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;news-placeholder&quot;>1</div>'">` : '<div class="news-placeholder">1</div>';
-    const desc = n.description ? n.description.slice(0,190)+(n.description.length>190?"…":"") : "Откройте публикацию на сайте Первого канала.";
-    return `<article class="news-card">${img}<div class="news-body"><div class="news-date">${formatDate(n.date)}</div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(desc)}</p><a href="${n.link}" target="_blank" rel="noopener">Читать на 1tv.ru ↗</a></div></article>`;
-  }).join("");
-}
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-async function fetchVia(url){
-  const response = await fetch(url,{cache:"no-store"});
-  if(!response.ok) throw new Error("HTTP "+response.status);
-  return await response.text();
-}
-async function loadNews(){
-  refreshButton.disabled = true;
-  newsStatus.textContent = "Проверяем новые публикации…";
-  const source = encodeURIComponent(RSS_URL);
-  const candidates = [
-    "https://api.allorigins.win/raw?url="+source,
-    "https://corsproxy.io/?url="+source
-  ];
-  let lastError;
-  for(const endpoint of candidates){
-    try{
-      const xml = await fetchVia(endpoint);
-      const parsed = parseFeed(xml);
-      if(!parsed.length) throw new Error("Лента пока не вернула публикации");
-      allNews = parsed;
-      renderNews(document.getElementById("searchInput").value);
-      newsStatus.textContent = "Обновлено: "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+" · "+allNews.length+" публикаций · автоматическая проверка каждые 15 минут";
-      refreshButton.disabled = false;
-      return;
-    }catch(error){ lastError = error; }
-  }
-  newsStatus.textContent = "Не удалось получить RSS автоматически. Откройте новости на официальном сайте.";
-  newsGrid.innerHTML = '<div class="empty">Источник или прокси временно недоступен. Новости не подменяются вымышленными публикациями. <a style="color:#8dbdff" href="https://www.1tv.ru/news" target="_blank" rel="noopener">Открыть официальные новости ↗</a><br><br><button class="reload" onclick="loadNews()">Попробовать снова</button></div>';
-  refreshButton.disabled = false;
-}
+// ВСТАВЬ СЮДА адрес своего Cloudflare Worker после публикации, например:
+// https://first-channel-news.ТВОЙ-АККАУНТ.workers.dev/api/news
+const WORKER_URL = "https://first-channel-site.kristevaanna0.workers.dev";
+const newsGrid=document.getElementById("newsGrid"),newsStatus=document.getElementById("newsStatus");
+let allNews=[];
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fmt(v){if(!v)return "Первый канал";const d=new Date(v);return isNaN(d)? "Первый канал":d.toLocaleString("ru-RU",{day:"2-digit",month:"long",year:"numeric"});}
+function render(filter=""){const list=allNews.filter(n=>(n.title+" "+n.description).toLowerCase().includes(filter.toLowerCase()));
+if(!list.length){newsGrid.innerHTML='<div class="empty">Публикаций по этому запросу нет.</div>';return;}
+newsGrid.innerHTML=list.slice(0,18).map(n=>{const image=n.image?`<img class="news-img" src="${esc(n.image)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;news-placeholder&quot;>1</div>'">`:'<div class="news-placeholder">1</div>';
+return `<article class="news-card">${image}<div class="news-body"><div class="news-date">${fmt(n.date)}</div><h3>${esc(n.title)}</h3><p>${esc(n.description||"Откройте публикацию на сайте Первого канала.")}</p><a href="${esc(n.url)}" target="_blank" rel="noopener">Читать на 1tv.ru ↗</a></div></article>`}).join("");}
+async function loadNews(){const btn=document.getElementById("refreshNews");btn.disabled=true;newsStatus.textContent="Получаем свежие публикации…";
+if(!WORKER_URL.startsWith("https://")){newsStatus.textContent="Нужно сначала опубликовать Worker и вставить его адрес в index.html.";newsGrid.innerHTML='<div class="empty">Сервер новостей ещё не подключён. Сначала настрой Worker в Cloudflare, затем вставь его адрес в строку WORKER_URL.</div>';btn.disabled=false;return;}
+try{const r=await fetch(WORKER_URL,{cache:"no-store"});const data=await r.json();if(!r.ok||!Array.isArray(data.articles)||!data.articles.length)throw new Error(data.details||data.error||"Сервер не вернул новости");
+allNews=data.articles;render(document.getElementById("searchInput").value);newsStatus.textContent="Обновлено "+new Date(data.updatedAt||Date.now()).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+" · "+allNews.length+" публикаций · автоматическое обновление каждые 15 минут";
+}catch(e){newsStatus.textContent="Не удалось загрузить новости.";newsGrid.innerHTML=`<div class="empty">${esc(e.message)}<br><br><a style="color:#8dbdff" href="https://www.1tv.ru/news" target="_blank" rel="noopener">Открыть официальные новости ↗</a></div>`;}
+btn.disabled=false;}
 document.getElementById("refreshNews").addEventListener("click",loadNews);
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("open"));
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("mainNav").classList.remove("open");document.querySelectorAll("#mainNav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");}));
 document.getElementById("searchToggle").addEventListener("click",()=>document.getElementById("searchPanel").classList.toggle("open"));
-document.getElementById("searchInput").addEventListener("input",e=>renderNews(e.target.value));
-loadNews();
-setInterval(loadNews,15*60*1000);
-</script>
-</body>
-</html>
+document.getElementById("searchInput").addEventListener("input",e=>render(e.target.value));
+loadNews();setInterval(loadNews,15*60*1000);
+</script></body></html>
