@@ -1,253 +1,202 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111820">
-<title>Первый канал — Новости и эфир</title>
+<meta name="theme-color" content="#25252e">
+<title>Первый канал — сайт</title>
 <link rel="icon" type="image/png" href="11567.png">
+<link rel="apple-touch-icon" href="11567.png">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f1f3f5;color:#17212b}
-a{text-decoration:none;color:inherit}
-button{cursor:pointer;font:inherit}
-header{background:#111820;color:white;position:sticky;top:0;z-index:10}
-.topline{height:4px;background:#078bd0}
-.header{max-width:1250px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#25252e;color:white;font-family:Arial,sans-serif}
+header{height:76px;background:#353540;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:10}
+button{cursor:pointer}
+.headbtn{background:none;border:0;color:white;font-size:17px}
+.menuBtn{font-size:28px}
 .brand img{width:58px;height:58px;object-fit:contain}
-.brand strong{font-size:19px}
-.brand small{display:block;color:#aab5bf;font-size:10px;letter-spacing:1.5px;margin-top:5px}
-.login{background:transparent;border:1px solid #71808c;color:white;padding:11px 20px;border-radius:4px}
-nav{background:#202b35}
-.nav{max-width:1250px;margin:auto;padding:0 22px;display:flex;flex-wrap:wrap}
-.nav button{background:none;border:0;color:#dbe2e8;padding:17px 19px;font-weight:bold;font-size:12px;border-bottom:3px solid transparent}
-.nav button:hover,.nav button.active{color:white;border-color:#1599e0}
-main{max-width:1250px;margin:auto;padding:28px 22px 60px}
-.page{display:none}
-.page.active{display:block}
-.heading{display:flex;align-items:center;justify-content:space-between;margin:35px 0 18px}
-.heading h2{font-size:23px}
-.heading h2:before{content:"";display:inline-block;width:5px;height:22px;background:#087fc6;margin-right:12px;vertical-align:-4px}
-.more{color:#087fc6;font-size:13px;font-weight:bold}
-.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:20px}
-.hero-main{min-height:420px;border-radius:8px;overflow:hidden;position:relative;color:white;background:linear-gradient(0deg,#07111dec,transparent 75%),url("https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1400&q=85") center/cover;display:flex;align-items:flex-end;padding:32px}
-.hero-main h1{font-size:clamp(27px,4vw,43px);line-height:1.12;margin:13px 0}
-.hero-main p{color:#d7e0e8;font-size:14px;line-height:1.6}
-.tag{display:inline-block;background:#087fc6;color:white;font-size:10px;font-weight:bold;padding:7px 10px;border-radius:3px}
-.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:20px}
-.side-card{min-height:195px;border-radius:8px;overflow:hidden;position:relative;color:white;display:flex;align-items:flex-end;padding:22px;background-position:center;background-size:cover}
-.side-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07111de8,transparent 85%)}
-.side-card div{position:relative}
-.side-card h3{font-size:19px;line-height:1.3;margin-top:9px}
-.side-one{background-image:url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80")}
-.side-two{background-image:url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80")}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border-radius:7px;overflow:hidden;box-shadow:0 3px 15px #17212b0b;transition:.2s}
-.card:hover{transform:translateY(-4px)}
-.card img{width:100%;height:190px;object-fit:cover;display:block}
-.card-content{padding:19px}
-.category{color:#087fc6;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.7px}
-.card h3{font-size:18px;line-height:1.35;margin:10px 0}
-.card p{color:#78838d;font-size:13px;line-height:1.55}
-.time{color:#9aa3ab;font-size:11px;margin-top:15px}
-.live-banner{margin-top:38px;background:#111d29;border-radius:8px;padding:30px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.live-banner h2{font-size:25px;margin:10px 0}
-.live-banner p{color:#b8c5d0;font-size:13px}
-.live-dot{display:inline-block;width:8px;height:8px;background:#ef3939;border-radius:50%;margin-right:7px}
-.primary{display:inline-block;background:#087fc6;color:white;padding:14px 23px;border:0;border-radius:4px;font-weight:bold;font-size:12px}
-.primary:hover{background:#05649d}
-.program{background:white;border-radius:7px;padding:20px;margin-bottom:12px;display:flex;gap:25px;align-items:center}
-.program time{font-weight:bold;color:#087fc6;font-size:18px;min-width:65px}
-.program p{color:#7c8790;font-size:13px;margin-top:5px}
-.video-box{background:#080d12;color:white;min-height:340px;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
-.video-box .play{font-size:55px;margin-bottom:12px}
-.video-box p{color:#aab5bf;margin:10px 0 20px;font-size:13px}
-.simple-panel{background:white;padding:30px;border-radius:8px;line-height:1.7}
-.simple-panel p{color:#6e7982;margin:12px 0}
-footer{background:#111820;color:#aab5bf;padding:35px 22px;text-align:center;font-size:12px;line-height:1.8}
-footer img{width:45px;height:45px;object-fit:contain;margin-bottom:10px}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-box{background:white;padding:28px;border-radius:8px;width:100%;max-width:380px}
-.modal-box h2{margin-bottom:18px}
-.modal-box input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd2d7;border-radius:4px}
-.modal-box button{margin-top:10px}
-.close{float:right;border:0;background:none;font-size:24px}
-.notice{font-size:11px;color:#78838d;margin-top:15px}
-@media(max-width:800px){
-.hero{grid-template-columns:1fr}
-.hero-main{min-height:340px}
-.hero-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}
-.side-card{min-height:170px}
-.grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:560px){
-.header{padding:10px 14px}
-.brand img{width:48px;height:48px}
-.brand strong{font-size:15px}
-.brand small{font-size:8px}
-.login{padding:9px 12px;font-size:11px}
-.nav{padding:0 8px;overflow-x:auto;flex-wrap:nowrap}
-.nav button{white-space:nowrap;padding:15px 12px;font-size:10px}
-main{padding:18px 14px 45px}
-.hero-main{min-height:310px;padding:22px}
-.hero-side{grid-template-columns:1fr}
-.side-card{min-height:155px}
-.grid{grid-template-columns:1fr}
-.card img{height:210px}
-.live-banner{flex-direction:column;align-items:flex-start;padding:23px}
-.heading h2{font-size:19px}
-.program{gap:14px;padding:16px}
-}
+.wrap{max-width:1100px;margin:auto;padding:0 18px 40px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:15px 0}
+nav button,.tab{background:#3b3b48;color:white;border:0;border-radius:25px;padding:13px 18px}
+nav button:hover,.tab.active{background:#168fe8}
+.banner{margin:0 -18px 35px;min-height:280px;padding:25px;display:flex;align-items:center;justify-content:flex-end;text-align:center;background:linear-gradient(110deg,#17291d,#75603a,#18291d)}
+.banner div{max-width:65%;color:#f8d99a}
+.banner h1{font:bold clamp(30px,7vw,62px) Georgia;margin:0}
+.banner p{font-weight:bold;line-height:1.6}
+.action{display:inline-block;border:0;border-radius:25px;background:#f5d58e;color:#222;padding:12px 22px;text-decoration:none;font-weight:bold}
+h2{font-size:27px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 25px}
+.player{aspect-ratio:16/9;background:linear-gradient(120deg,#31162d,#25253a,#68798c);border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px}
+.play{border:0;border-radius:50%;width:72px;height:72px;background:#168fe8;color:white;font-size:27px}
+.card{background:#353540;padding:18px;border-radius:14px;margin:12px 0;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.muted{color:#b7b7c1;line-height:1.5}
+.hidden{display:none!important}
+input{width:100%;padding:13px;border-radius:8px;border:1px solid #666;background:#22222e;color:white;margin:8px 0}
+footer{text-align:center;color:#aaa;padding:28px;font-size:12px}
+.news-card h3{margin:0 0 10px;line-height:1.35}
+.news-card .action{margin-top:13px}
+@media(min-width:700px){.banner{min-height:420px}}
 </style>
 </head>
 <body>
-<div class="topline"></div>
 <header>
- <div class="header">
-  <a class="brand" href="#" onclick="showPage('home');return false">
-   <img src="11567.png" alt="Логотип">
-   <div><strong>ПЕРВЫЙ КАНАЛ</strong><small>ИНФОРМАЦИЯ · СОБЫТИЯ · ЭФИР</small></div>
-  </a>
-  <button class="login" onclick="openLogin()">ВОЙТИ</button>
- </div>
- <nav><div class="nav">
-  <button class="active" onclick="showPage('home',this)">ГЛАВНАЯ</button>
-  <button onclick="showPage('live',this)">ЭФИР</button>
-  <button onclick="showPage('news',this)">НОВОСТИ</button>
-  <button onclick="showPage('shows',this)">ПЕРЕДАЧИ</button>
-  <button onclick="showPage('schedule',this)">ТЕЛЕПРОГРАММА</button>
- </div></nav>
+<button class="headbtn menuBtn" onclick="toggleMenu()">☰</button>
+<a class="brand" href="#" onclick="showPage('home');return false"><img src="11567.png" alt="Логотип"></a>
+<button class="headbtn" onclick="showPage('login')">ВОЙТИ</button>
 </header>
 
-<main>
-<section class="page active" id="home">
- <div class="hero">
-  <div class="hero-main">
-   <div>
-    <span class="tag">ГЛАВНАЯ ТЕМА</span>
-    <h1>Главные события дня — в центре внимания</h1>
-    <p>Новости, аналитика и актуальная информация. Следите за важными событиями вместе с нами.</p>
-    <br><a class="primary" href="https://www.1tv.ru/news" target="_blank">ЧИТАТЬ НОВОСТИ</a>
-   </div>
-  </div>
-  <div class="hero-side">
-   <div class="side-card side-one"><div><span class="tag">СОБЫТИЯ</span><h3>Самые важные события и актуальные темы</h3></div></div>
-   <div class="side-card side-two"><div><span class="tag">ОБЩЕСТВО</span><h3>Люди, мнения и новые истории</h3></div></div>
-  </div>
- </div>
+<div class="wrap">
+<nav id="menu" class="hidden">
+<button onclick="showPage('home')">Главная</button>
+<button onclick="showPage('live')">Эфир</button>
+<button onclick="showPage('news')">Новости</button>
+<button onclick="showPage('shows')">Передачи</button>
+<button onclick="showPage('guide')">Телепрограмма</button>
+</nav>
 
- <div class="heading"><h2>Последние новости</h2><a class="more" href="https://www.1tv.ru/news" target="_blank">ВСЕ НОВОСТИ →</a></div>
- <div class="grid">
-  <article class="card">
-   <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=800&q=80" alt="Новости">
-   <div class="card-content"><span class="category">Новости дня</span><h3>Главные события и информационная повестка</h3><p>Обзор актуальных тем и событий дня.</p><div class="time">Демонстрационная публикация</div></div>
-  </article>
-  <article class="card">
-   <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80" alt="Экономика">
-   <div class="card-content"><span class="category">Экономика</span><h3>В центре внимания — экономика и развитие</h3><p>Информационный материал о важных изменениях.</p><div class="time">Демонстрационная публикация</div></div>
-  </article>
-  <article class="card">
-   <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Технологии">
-   <div class="card-content"><span class="category">Технологии</span><h3>Новые технологии меняют привычную жизнь</h3><p>Обзор интересных разработок и идей.</p><div class="time">Демонстрационная публикация</div></div>
-  </article>
- </div>
+<section id="home">
+<div class="banner"><div>
+<h1>ТЕЛЕВИДЕНИЕ<br>ОНЛАЙН</h1>
+<p>Новости, программы и эфир</p>
+<button class="action" onclick="showPage('live')">СМОТРЕТЬ ЭФИР</button>
+</div></div>
 
- <div class="live-banner">
-  <div><span class="tag"><span class="live-dot"></span>ПРЯМОЙ ЭФИР</span><h2>Первый канал онлайн</h2><p>Перейдите к просмотру официальной трансляции.</p></div>
-  <a class="primary" href="https://www.1tv.ru/live" target="_blank">СМОТРЕТЬ ЭФИР</a>
- </div>
+<h2>ПОСЛЕДНИЕ НОВОСТИ</h2>
+<p class="muted">Автоматическая лента публикаций из RSS. Новые материалы подгружаются при открытии сайта.</p>
+<div id="home-news" class="grid"><div class="card"><p class="muted">Загружаем свежие публикации…</p></div></div>
+<p><a class="action" href="https://www.1tv.ru/news" target="_blank" rel="noopener">ВСЕ НОВОСТИ</a></p>
 
- <div class="heading"><h2>Популярные передачи</h2><a class="more" href="https://www.1tv.ru/shows" target="_blank">ВСЕ ПЕРЕДАЧИ →</a></div>
- <div class="grid">
-  <article class="card"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="Телепередача"><div class="card-content"><span class="category">Передачи</span><h3>Модный приговор</h3><p>Истории, стиль и новые образы.</p></div></article>
-  <article class="card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="Телепередача"><div class="card-content"><span class="category">Передачи</span><h3>Пусть говорят</h3><p>Обсуждение историй и человеческих судеб.</p></div></article>
-  <article class="card"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" alt="Телепередача"><div class="card-content"><span class="category">Развлечения</span><h3>Поле чудес</h3><p>Игра, эмоции и встречи с участниками.</p></div></article>
- </div>
+<h2 style="margin-top:35px">ЭФИР</h2>
+<div class="tabs">
+<button class="tab active" onclick="showPage('live')">СЕЙЧАС В ЭФИРЕ</button>
+<button class="tab" onclick="showPage('guide')">ТЕЛЕПРОГРАММА</button>
+</div>
+<div class="player"><div>
+<h2>Смотрите эфир</h2><button class="play" onclick="showPage('live')">▶</button>
+<p class="muted">Откройте раздел «Эфир»</p>
+</div></div>
+<div class="grid">
+<div class="card"><h3>Новости</h3><button class="action" onclick="showPage('news')">Открыть</button></div>
+<div class="card"><h3>Передачи</h3><button class="action" onclick="showPage('shows')">Открыть</button></div>
+</div>
 </section>
 
-<section class="page" id="live">
- <div class="heading"><h2>Прямой эфир</h2></div>
- <div class="video-box">
-  <div class="play">▶</div>
-  <h2>Первый канал — онлайн</h2>
-  <p>Официальная трансляция доступна на сайте телеканала.</p>
-  <a class="primary" href="https://www.1tv.ru/live" target="_blank">ОТКРЫТЬ ОФИЦИАЛЬНЫЙ ЭФИР</a>
- </div>
+<section id="live" class="hidden">
+<h2>ЭФИР</h2>
+<div class="player"><div>
+<h2>Прямой эфир</h2><p class="muted">Официальная трансляция открывается на сайте телеканала.</p>
+<a class="action" href="https://www.1tv.ru/live" target="_blank" rel="noopener">ОФИЦИАЛЬНЫЙ ЭФИР</a>
+</div></div>
 </section>
 
-<section class="page" id="news">
- <div class="heading"><h2>Новости</h2><a class="more" href="https://www.1tv.ru/news" target="_blank">ОФИЦИАЛЬНЫЕ НОВОСТИ →</a></div>
- <div class="simple-panel">
-  <h2>Новости и события</h2>
-  <p>Здесь размещён демонстрационный раздел новостного сайта.</p>
-  <a class="primary" href="https://www.1tv.ru/news" target="_blank">ЧИТАТЬ НА ПЕРВОМ КАНАЛЕ</a>
- </div>
+<section id="news" class="hidden">
+<h2>НОВОСТИ</h2>
+<p class="muted">Автоматическая RSS-лента. Полные материалы открываются на официальном сайте.</p>
+<div id="news-feed" class="grid"><div class="card"><p class="muted">Загружаем новости…</p></div></div>
+<p><a class="action" href="https://www.1tv.ru/news" target="_blank" rel="noopener">ВСЕ НОВОСТИ НА 1TV.RU</a></p>
 </section>
 
-<section class="page" id="shows">
- <div class="heading"><h2>Передачи</h2></div>
- <div class="grid">
-  <article class="card"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80"><div class="card-content"><h3>Модный приговор</h3><p>Телевизионная программа.</p><a class="more" href="https://www.1tv.ru/shows" target="_blank">Подробнее →</a></div></article>
-  <article class="card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80"><div class="card-content"><h3>Пусть говорят</h3><p>Телевизионная программа.</p><a class="more" href="https://www.1tv.ru/shows" target="_blank">Подробнее →</a></div></article>
-  <article class="card"><img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80"><div class="card-content"><h3>Поле чудес</h3><p>Телевизионная программа.</p><a class="more" href="https://www.1tv.ru/shows" target="_blank">Подробнее →</a></div></article>
- </div>
+<section id="shows" class="hidden">
+<h2>ПЕРЕДАЧИ</h2>
+<div class="grid">
+<div class="card"><h3>Модный приговор</h3><a class="action" href="https://www.1tv.ru/shows" target="_blank">Подробнее</a></div>
+<div class="card"><h3>Пусть говорят</h3><a class="action" href="https://www.1tv.ru/shows" target="_blank">Подробнее</a></div>
+<div class="card"><h3>Поле чудес</h3><a class="action" href="https://www.1tv.ru/shows" target="_blank">Подробнее</a></div>
+</div>
 </section>
 
-<section class="page" id="schedule">
- <div class="heading"><h2>Телепрограмма</h2></div>
- <div class="simple-panel">
-  <h2>Программа передач</h2>
-  <p>Демонстрационное расписание. Актуальную телепрограмму смотрите на официальном сайте.</p>
-  <div class="program"><time>09:00</time><div><strong>Новости</strong><p>Информационная программа</p></div></div>
-  <div class="program"><time>10:00</time><div><strong>Утренний эфир</strong><p>Информационно-развлекательная программа</p></div></div>
-  <div class="program"><time>12:00</time><div><strong>Новости дня</strong><p>Информационная программа</p></div></div>
-  <a class="primary" href="https://www.1tv.ru/schedule" target="_blank">АКТУАЛЬНАЯ ТЕЛЕПРОГРАММА</a>
- </div>
+<section id="guide" class="hidden">
+<h2>ТЕЛЕПРОГРАММА</h2>
+<div class="card"><p>Актуальное расписание смотрите на официальном сайте.</p>
+<a class="action" href="https://www.1tv.ru/schedule" target="_blank">ТЕЛЕПРОГРАММА</a></div>
 </section>
-</main>
 
-<footer>
- <img src="11567.png" alt="Логотип">
- <p>Демонстрационный неофициальный проект.</p>
- <p>Не является официальным сайтом Первого канала.</p>
- <p>© 2026 · Учебный веб-проект</p>
-</footer>
-
-<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()">
- <div class="modal-box">
-  <button class="close" onclick="closeLogin()">×</button>
-  <h2>Вход</h2>
-  <p>Демонстрационная форма входа.</p>
-  <input type="text" placeholder="Логин">
-  <input type="password" placeholder="Пароль">
-  <button class="primary" onclick="alert('Это демонстрационная форма. Авторизация не подключена.');">ВОЙТИ</button>
-  <p class="notice">Не вводите настоящие пароли. Форма не отправляет данные.</p>
- </div>
+<section id="login" class="hidden">
+<h2>ВХОД</h2>
+<div class="card">
+<p class="muted">Демонстрационная форма. Не вводите настоящие пароли.</p>
+<input placeholder="Электронная почта">
+<input placeholder="Пароль" type="password">
+<button class="action" onclick="alert('Демонстрационная форма. Авторизация не подключена.')">Продолжить</button>
+</div>
+</section>
 </div>
 
+<footer>Неофициальный демонстрационный проект. Не связан с Первым каналом.<br>Настоящий эфир и публикации доступны на 1tv.ru.</footer>
+
 <script>
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id);
- if(page)page.classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- else{
-  const buttons=document.querySelectorAll('.nav button');
-  const ids=['home','live','news','shows','schedule'];
-  buttons[ids.indexOf(id)]?.classList.add('active');
- }
- window.scrollTo({top:0,behavior:'smooth'});
+let newsLoaded = false;
+
+function escapeHTML(value) {
+  return String(value || '').replace(/[&<>"']/g, function(ch) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+  });
 }
-function openLogin(){
- document.getElementById('loginModal').classList.add('open');
+
+async function loadNews() {
+  const containers = ['home-news', 'news-feed'];
+  containers.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="card"><p class="muted">Загружаем свежие публикации…</p></div>';
+  });
+
+  try {
+    const rssURL = 'https://www.1tv.ru/rss/rss_all.xml';
+    const proxyURL = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(rssURL);
+    const response = await fetch(proxyURL);
+    if (!response.ok) throw new Error('RSS недоступен');
+
+    const xmlText = await response.text();
+    const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+    if (xml.querySelector('parsererror')) throw new Error('Ошибка RSS');
+
+    const items = Array.from(xml.querySelectorAll('item')).slice(0, 9);
+    if (!items.length) throw new Error('Публикаций пока нет');
+
+    const cards = items.map(item => {
+      const title = item.querySelector('title')?.textContent || 'Новость';
+      const description = (item.querySelector('description')?.textContent || '')
+        .replace(/<[^>]*>/g, '').trim();
+      const rawLink = item.querySelector('link')?.textContent?.trim() || 'https://www.1tv.ru/news';
+      const link = /^https?:\/\//i.test(rawLink) ? rawLink : 'https://www.1tv.ru/news';
+      const date = item.querySelector('pubDate')?.textContent || '';
+
+      return '<article class="card news-card">' +
+        '<h3>' + escapeHTML(title) + '</h3>' +
+        '<p class="muted">' + escapeHTML(description.slice(0, 260)) + '</p>' +
+        '<p class="muted" style="font-size:11px;margin-top:12px">' + escapeHTML(date) + '</p>' +
+        '<a class="action" href="' + escapeHTML(link) + '" target="_blank" rel="noopener">ЧИТАТЬ</a>' +
+        '</article>';
+    }).join('');
+
+    containers.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = cards;
+    });
+    newsLoaded = true;
+  } catch (error) {
+    const fallback = '<div class="card"><h3>Лента временно недоступна</h3>' +
+      '<p class="muted">Не удалось получить RSS. Откройте свежие публикации на официальном сайте.</p>' +
+      '<a class="action" href="https://www.1tv.ru/news" target="_blank" rel="noopener">ОТКРЫТЬ НОВОСТИ</a></div>';
+    containers.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = fallback;
+    });
+  }
 }
-function closeLogin(){
- document.getElementById('loginModal').classList.remove('open');
+
+function showPage(name) {
+  document.querySelectorAll('.wrap section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(name).classList.remove('hidden');
+  document.getElementById('menu').classList.add('hidden');
+  if (name === 'news' && !newsLoaded) loadNews();
+  window.scrollTo(0, 0);
 }
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('hidden');
+}
+loadNews();
 </script>
 </body>
 </html>
